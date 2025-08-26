@@ -1,11 +1,21 @@
 <?php
 
-use App\Http\Controllers\ProductsController;
-use App\Http\Controllers\ExemploController;
+use App\Http\Controllers\AlunoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::view('/', 'welcome');
+
+Route::view('dashboard', 'dashboard')
+    ->middleware(['auth', 'verified'])
+    ->name('dashboard');
+
+Route::view('profile', 'profile')
+    ->middleware(['auth'])
+    ->name('profile');
+
+
+Route::middleware('auth')->group(function(){
+    Route::resource('/alunos', AlunoController::class);
 });
 
-Route::get('/products', [ProductsController::class, 'index'])->name('products.index');
+require __DIR__.'/auth.php';
